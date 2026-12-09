@@ -17,21 +17,19 @@ export function GiftArtwork({ gift, size = 'md', className = '' }: GiftArtworkPr
         ? 'w-28 h-28 sm:w-32 sm:h-32 rounded-2xl'
         : 'w-full aspect-square rounded-xl';
 
-  // --- МАГИЯ ЗДЕСЬ ---
-  // 1. Берем название (например, "Swag Bag") и делаем "swagbag"
-  // Убираем все пробелы и приводим к нижнему регистру
+  // 1. Берем название (Swag Bag -> swagbag)
   const collectionSlug = (gift.name || '').toLowerCase().replace(/\s+/g, '');
   
-  // 2. Берем номер (например, 191738)
+  // 2. Берем номер (191738)
   const serial = gift.serial;
 
-  // 3. Генерируем ссылку на Fragment
+  // 3. Собираем ссылку на Fragment
   const fragmentUrl = `https://nft.fragment.com/gift/${collectionSlug}-${serial}.large.jpg`;
 
-  // 4. Отправляем на наш прокси на Vercel
+  // 4. Отправляем на наш рабочий прокси
   const proxyUrl = `/api/proxy-image?url=${encodeURIComponent(fragmentUrl)}`;
 
-  // Заглушка (твой красивый SVG)
+  // Заглушка (SVG)
   if (imgFailed || !collectionSlug || !serial) {
     return (
       <div
