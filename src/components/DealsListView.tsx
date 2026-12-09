@@ -149,7 +149,7 @@ export function DealsListView({ offers, onOpenOffer }: DealsListViewProps) {
 
                   <div className="flex items-center gap-2 shrink-0">
                     
-                    </button>
+                    
                     <button
                       type="button"
                       onClick={() => onOpenOffer(offer.offerId, 'seller')}
