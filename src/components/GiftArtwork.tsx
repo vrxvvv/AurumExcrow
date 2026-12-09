@@ -26,8 +26,8 @@ export function GiftArtwork({ gift, size = 'md', className = '' }: GiftArtworkPr
   // 3. Собираем ссылку на Fragment
   const fragmentUrl = `https://nft.fragment.com/gift/${collectionSlug}-${serial}.large.jpg`;
 
-  // 4. Отправляем на наш рабочий прокси
-  const proxyUrl = `/api/proxy-image?url=${encodeURIComponent(fragmentUrl)}`;
+  // Используем сторонний прокси (обход блокировки)
+  const proxyUrl = `https://images.weserv.nl/?url=${encodeURIComponent(fragmentUrl)}`;
 
   // Заглушка (SVG)
   if (imgFailed || !collectionSlug || !serial) {
