@@ -21,7 +21,7 @@ export function GiftArtwork({ gift, size = 'md', className = '' }: GiftArtworkPr
   const collectionSlug = (gift.name || '').toLowerCase().replace(/\s+/g, '');
   
   // 2. Берем номер (191738)
-  const serial = gift.serial;
+  const serial = (gift.serial || '').replace('#', ''); 
 
   // 3. Собираем ссылку на Fragment
   const fragmentUrl = `https://nft.fragment.com/gift/${collectionSlug}-${serial}.large.jpg`;
