@@ -1,0 +1,6 @@
+{
+  "name": "AurumEscrow — P2P NFT Gift Exchange",
+  "description": "Премиальный Telegram WebApp P2P-обменник коллекционных NFT-подарков с защищённым TON Escrow и журналом транзакций.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
