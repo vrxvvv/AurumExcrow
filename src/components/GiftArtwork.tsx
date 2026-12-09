@@ -26,11 +26,19 @@ export function GiftArtwork({ gift, size = 'md', className = '' }: GiftArtworkPr
   // 3. Собираем ссылку на Fragment
   const fragmentUrl = `https://nft.fragment.com/gift/${collectionSlug}-${serial}.large.jpg`;
 
-  // Используем сторонний прокси (обход блокировки)
+  // 4. Используем внешний прокси (обходит блокировки CORS и блокировки Vercel)
   const proxyUrl = `https://images.weserv.nl/?url=${encodeURIComponent(fragmentUrl)}`;
 
-  // Заглушка (SVG)
-  if (imgFailed || !collectionSlug || !serial) {
+  // --- ЛОГ ДЛЯ ПРОВЕРКИ (Потом можешь удалить) ---
+  console.log("ДАННЫЕ В КОМПОНЕНТЕ:", { 
+    name: gift.name, 
+    serial: gift.serial, 
+    slug: collectionSlug,
+    finalUrl: proxyUrl 
+  });
+
+  // Заглушка, если картинка не загрузилась
+  if (imgFailed) {
     return (
       <div
         className={`${sizeClass} relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#1b1912] via-[#111114] to-[#0d140c] border border-[#d4af37]/25 ${className}`}
