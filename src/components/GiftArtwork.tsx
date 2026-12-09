@@ -66,14 +66,12 @@ export function GiftArtwork({ gift, size = 'md', className = '' }: GiftArtworkPr
     );
   }
 
-  return (
+   return (
     <div
       className={`${sizeClass} relative overflow-hidden bg-[#0d0d10] border border-white/10 ${className}`}
     >
       <img
-        // БЫЛО: src={gift.previewImageUrl}
-        // СТАЛО:
-        src={`/api/proxy-image?url=${encodeURIComponent(gift.previewImageUrl)}`}
+        src={`/api/proxy-image?url=${encodeURIComponent(gift.previewImageUrl)}`} // <--- НОВАЯ СТРОКА
         alt={`${gift.name} ${gift.serial}`}
         referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
