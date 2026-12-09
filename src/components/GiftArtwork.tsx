@@ -71,7 +71,9 @@ export function GiftArtwork({ gift, size = 'md', className = '' }: GiftArtworkPr
       className={`${sizeClass} relative overflow-hidden bg-[#0d0d10] border border-white/10 ${className}`}
     >
       <img
-        src={gift.previewImageUrl}
+        // БЫЛО: src={gift.previewImageUrl}
+        // СТАЛО:
+        src={`/api/proxy-image?url=${encodeURIComponent(gift.previewImageUrl)}`}
         alt={`${gift.name} ${gift.serial}`}
         referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
