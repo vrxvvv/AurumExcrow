@@ -148,19 +148,14 @@ export function DealsListView({ offers, onOpenOffer }: DealsListViewProps) {
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => onOpenOffer(offer.offerId, 'buyer')}
-                      className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 text-xs font-medium text-zinc-100 whitespace-nowrap transition-colors"
-                    >
-                      Экран покупателя
+                    
                     </button>
                     <button
                       type="button"
                       onClick={() => onOpenOffer(offer.offerId, 'seller')}
                       className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#d4af37]/16 hover:bg-[#d4af37]/26 border border-[#d4af37]/40 text-xs font-semibold text-[#f8e6a0] whitespace-nowrap transition-colors"
                     >
-                      Экран продавца
+                      Перейти к сделке
                     </button>
                   </div>
                 </div>
